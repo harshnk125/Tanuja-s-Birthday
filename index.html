@@ -291,5 +291,31 @@
     const decorations=["✦","✧","·","✦"];
     setInterval(()=>{const s=document.createElement("span");s.className="ambient-star";s.textContent=decorations[Math.random()*decorations.length|0];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(8+Math.random()*8)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),17000);},1300);
   </script>
+  <!-- 12:00 AM Surprise Lock Screen -->
+<div id="countdown-lock" style="position:fixed;inset:0;background:#0b0f19;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;text-align:center;padding:20px;">
+  <h2 style="margin-bottom:10px;">Thoda intezaar karein... ✨</h2>
+  <p style="color:#cbd5e1;margin-bottom:20px;">Yeh surprise theek 12:00 AM par khulega!</p>
+  <div id="timer" style="font-size:2.5rem;font-weight:bold;letter-spacing:2px;color:#38bdf8;">00:00:00</div>
+</div>
+
+<script>
+  // Unlock time: 12 Dec 2026, 12:00:00 AM (Local Time)
+  const unlockTime = new Date(2026, 11, 12, 0, 0, 0).getTime();
+
+  const checkLock = setInterval(() => {
+    const now = new Date().getTime();
+    const diff = unlockTime - now;
+
+    if (diff <= 0) {
+      clearInterval(checkLock);
+      document.getElementById("countdown-lock").style.display = "none";
+    } else {
+      const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      document.getElementById("timer").innerText = `${h}:${m}:${s}`;
+    }
+  }, 1000);
+</script>
 </body>
 </html>
