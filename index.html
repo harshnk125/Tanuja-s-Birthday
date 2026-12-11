@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <title>For Tanujaa — A Birthday Film</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="flash" id="blastFlash"></div>
+  <div class="blast-ring" id="blastRing"></div>
+  <main class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Birthday film home"><span class="brand-mark">✦</span> THE BESTIE EDITION</a>
+      <span class="topbar-note">A little film made with a lot of love</span>
+    </header>
+
+    <section class="panel hero-panel" id="welcomePage">
+      <div class="hero-image" aria-hidden="true">
+        <div class="hero-orb"></div><div class="hero-spark hero-spark-a">✦</div><div class="hero-spark hero-spark-b">✧</div>
+      </div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> A VERY IMPORTANT MISSION</div>
+      <p class="overline">A PRIVATE SCREENING FOR</p>
+      <h1> Tanujaa<span class="gold-period">.</span></h1>
+      <p class="hero-subtitle">One birthday. Six questions. One extremely dramatic surprise.</p>
+      <div class="hero-rule"><span></span><i>✦</i><span></span></div>
+      <p class="body-copy">Before the celebrations begin, there’s a tiny best-friend inspection to get through. Nothing serious. Just a few questions, a little friendly teasing, and a grand finale worthy of the occasion.</p>
+      <div class="hero-meta"><span>✧ NO WRONG ANSWERS</span><span>✧ MAXIMUM DRAMA</span><span>✧ BESTIE APPROVED</span></div>
+      <button class="button button-gold" onclick="startQuiz()">Begin the story <span>↗</span></button>
+      <p class="micro-note">Please remain calm. The flowers may not. 🌸</p>
+    </section>
+
+    <section class="panel quiz-panel hidden" id="quizPage">
+      <div class="section-kicker">CHAPTER 01 <span>·</span> THE BESTIE AUDIT</div>
+      <div class="quiz-heading">
+        <div><p class="overline">THE QUESTIONS</p><h2>Let’s see what you’ve got.</h2></div>
+        <div class="question-stamp"><strong id="qCount">1 / 6</strong><span>CHECKPOINT</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <div class="question-card" id="questionCard">
+        <div class="question-top"><span id="qNum">QUESTION 01</span><span>✦</span></div>
+        <h3 id="questionTitle"></h3>
+        <p class="question-tagline" id="questionTagline"></p>
+        <div id="optionList" class="option-list"></div>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <div class="button-row">
+        <button class="button button-quiet" type="button" id="backBtn" onclick="previousQuestion()">← Back</button>
+        <button class="button button-gold" type="button" id="nextBtn" onclick="nextQuestion()">Lock answer & continue <span>↗</span></button>
+      </div>
+      <p class="micro-note">Your answers are being treated as classified bestie information.</p>
+    </section>
+
+    <section class="panel birthday-panel hidden" id="birthdayPage">
+      <div class="birthday-opening">
+        <div class="section-kicker">CHAPTER 02 <span>·</span> THE BIG REVEAL</div>
+        <div class="reveal-symbol">✦</div>
+        <p class="overline">THE WAIT IS OVER</p>
+        <h1 class="birthday-title">Happy Birthday,<br><span>Tanujaa.</span></h1>
+        <p class="birthday-lead">Today, the world gets another year of you. And honestly, that’s a pretty good reason to celebrate.</p>
+        <div class="hero-rule"><span></span><i>✦</i><span></span></div>
+        <p class="body-copy">May this new chapter bring you peaceful mornings, unexpected adventures, genuine people, loud laughter, beautiful memories, and all the little things that make life feel special. Keep being your wonderfully unpredictable self. The world would be far too quiet without your chaos.</p>
+        <div class="signature">With best-friend energy, always <span>✧</span></div>
+      </div>
+
+      <section class="memory-section">
+        <div class="section-kicker">CHAPTER 03 <span>·</span> THE MEMORY REEL</div>
+        <div class="section-heading"><p class="overline">A FEW FRAMES FROM OUR STORY</p><h2>Memory lane.</h2><p>Some moments deserve to be replayed.</p></div>
+        <div class="slideshow">
+          <img id="slideImage" src="Photo_ (1).jpeg" alt="A friendship memory">
+          <div class="slide-shade"></div>
+          <button class="slide-btn prev" onclick="changeSlide(-1)" aria-label="Previous photo">‹</button>
+          <button class="slide-btn next" onclick="changeSlide(1)" aria-label="Next photo">›</button>
+          <div class="slide-counter" id="slideCounter">01 / 12</div>
+        </div>
+        <p class="memory-caption" id="memoryCaption">Little moments. Forever memories.</p>
+        <p class="asset-note"></p>
+      </section>
+
+      <section class="video-section">
+        <div class="section-kicker">CHAPTER 04 <span>·</span> A PERSONAL MESSAGE</div>
+        <div class="section-heading"><p class="overline">ROLL THE CAMERA</p><h2>One more thing…</h2><p>A little message, saved just for today.</p></div>
+        <div class="video-frame">
+          <div class="video-topline"><span>▶ NOW PLAYING</span><span>BESTIE ORIGINAL</span></div>
+          <video controls playsinline preload="metadata" poster="">
+            <source src="Birthday_Video.mp4" type="video/mp4">
+            
+          </video>
+          <div class="video-bottomline"><span>HAPPY BIRTHDAY, TANUJAA</span><span>✦</span></div>
+        </div>
+        <p class="asset-note"> <strong>Birthday_Video.mp4</strong> </p>
+      </section>
+
+      <section class="cake-section" id="cakeSection">
+        <div class="section-kicker">CHAPTER 05 <span>·</span> THE GRAND FINALE</div>
+        <div class="section-heading"><p class="overline">MAKE A WISH</p><h2>Save room for cake.</h2><p>A birthday isn’t complete until the candles are glowing.</p></div>
+        <div class="cake-stage" id="cakeStage">
+          <div class="cake-glow"></div>
+          <div class="cake-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>·</i><i>✦</i></div>
+          <div class="cake" id="cake">
+            <div class="candles" id="candles">
+              <div class="candle candle-one"><span class="flame"></span><span class="wick"></span></div>
+              <div class="candle candle-two"><span class="flame"></span><span class="wick"></span></div>
+              <div class="candle candle-three"><span class="flame"></span><span class="wick"></span></div>
+              <div class="candle candle-four"><span class="flame"></span><span class="wick"></span></div>
+              <div class="candle candle-five"><span class="flame"></span><span class="wick"></span></div>
+            </div>
+            <div class="cake-top"><div class="icing-pool"></div><span class="berry berry-one"></span><span class="berry berry-two"></span><span class="berry berry-three"></span><span class="berry berry-four"></span></div>
+            <div class="cake-body"><div class="cream-drip drip-one"></div><div class="cream-drip drip-two"></div><div class="cream-drip drip-three"></div><div class="cake-band"></div><div class="cake-decoration">✦　✧　✦　✧　✦</div></div>
+            <div class="cake-base"></div>
+            <div class="cake-slice" id="cakeSlice"><div class="slice-cream"></div></div>
+          </div>
+          <div class="cake-plate"></div>
+          <div class="cake-shadow"></div>
+          <div class="knife" id="knife" aria-hidden="true"><div class="knife-blade"></div><div class="knife-handle"></div></div>
+          <div class="cut-line" id="cutLine"></div>
+        </div>
+        <p class="cake-status" id="cakeStatus" aria-live="polite">Your cake is waiting. Light the candles and make a wish.</p>
+        <div class="cake-controls">
+          <button class="button button-quiet" id="lightBtn" onclick="lightCandles()">✦ Light candles</button>
+          <button class="button button-quiet" id="blowBtn" onclick="blowCandles()" disabled>✧ Blow them out</button>
+          <button class="button button-gold" id="cutBtn" onclick="cutCake()" disabled>Cut the cake <span>↗</span></button>
+        </div>
+        <p class="cake-footnote">A little wish, a little sweetness, and a whole lot of friendship.</p>
+      </section>
+
+      <div class="closing-actions">
+        <button class="button button-gold" onclick="celebrateAgain()">One more celebration ✦</button>
+        <button class="button button-quiet" onclick="showAnswers()">Revisit your answers</button>
+        <div id="answerReview" class="answer-review hidden"></div>
+      </div>
+      <footer class="site-footer">MADE WITH FRIENDSHIP, A LITTLE CHAOS & LOTS OF CARE <span>✦</span></footer>
+    </section>
+  </main>
+  <script>
+    const FRIEND_NAME = "Tanujaa";
+    const RESPONSE_ENDPOINT = "https://script.google.com/macros/s/AKfycbwC6WCgSUqhVUAjq7fRykpx_r045ZYK-Z4aC9bVBuT-cvjSYvZbyKVMfV7_-tu-Ck_TCQ/exec";
+    const questions = [
+      {q:"Jb koi tumhe message krta hai toh tum kya krti ho?",tag:"Reply speed: a mystery wrapped in a notification. 📩",opts:["Reply immediately.","Reply after 10 minutes.","Read it, forget it, remember it after 2 days.","Leave it unseen until the next message. 😂"]},
+      {q:"Agar messages ka reply krna koi Olympic sport hota toh tum INDIA ko konsa medal dilwati?",tag:"The nation is waiting. The typing bubble is not. 🏅",opts:["Gold 🥇","Silver 🥈","Bronze 🥉","Disqualified for not replying on time. 😂"]},
+      {q:"Tumhare 3-second ke audio message se hum kya expect kr skte hai?",tag:"A podcast so short, even the intro gets cut off. 🎙️",opts:["A complete story.","Half a sentence.","One word followed by 2 seconds of silence.","A mysterious audio with no context. 👀"]},
+      {q:"Btao girgit ke rang badalne se bhi tez kya change hota hai?",tag:"Breaking news: stability has left the chat. 🦎",opts:["Calendar ki date.","Neta ji ke vaade.","Tumhara relationship status. 😭"]},
+      {q:"I bet you know this one: ek electron ke atom ke andar jump krne se bhi chota kya ho skta hai?",tag:"Physics says quantum jump. Bestie says… 😂",opts:["Planck event.","Logo ki soch.","Tumhare bande ke efforts😂"]},
+      {q:"Btao Russia and Ukraine ke baad duniya me sabse zyada dhamaka kisne machaya hai?",tag:"The global news desk would like a word. 📱",opts:["Israel and Iran ne.","Rahul ji ke bayan ne.","Tumhari reels ke tufaan ne. 📱"]}
+    ];
+    let current = 0, selected = {}, answersPayload = null;
+    const $ = id => document.getElementById(id);
+
+    function startQuiz() {
+      $("welcomePage").classList.add("hidden");
+      $("quizPage").classList.remove("hidden");
+      renderQuestion();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function renderQuestion() {
+      const item = questions[current];
+      $("qNum").textContent = `QUESTION ${String(current+1).padStart(2,"0")}`;
+      $("qCount").textContent = `${current+1} / ${questions.length}`;
+      $("progress").style.width = `${current/questions.length*100}%`;
+      $("questionTitle").textContent = item.q;
+      $("questionTagline").textContent = item.tag;
+      const list = $("optionList"); list.innerHTML = "";
+      item.opts.forEach((opt,i) => {
+        const label = document.createElement("label");
+        label.className = "option";
+        const radio = document.createElement("input");
+        radio.type = "radio"; radio.name = `q${current+1}`; radio.value = i;
+        radio.checked = selected[current] === i;
+        const text = document.createElement("span"); text.textContent = opt;
+        label.append(radio,text);
+        radio.addEventListener("change",() => {
+          selected[current] = i;
+          $("nextBtn").disabled = false;
+          $("nextBtn").innerHTML = current === questions.length-1 ? "Submit & reveal the surprise <span>↗</span>" : "Next question <span>↗</span>";
+          $("status").textContent = "Answer locked in. Flower delivery incoming…";
+          $("progress").style.width = `${(current+1)/questions.length*100}%`;
+          flowerRain();
+        });
+        list.appendChild(label);
+      });
+      $("backBtn").disabled = current === 0;
+      $("nextBtn").disabled = selected[current] === undefined;
+      $("nextBtn").innerHTML = current === questions.length-1 ? "Submit & reveal the surprise <span>↗</span>" : "Lock answer & continue <span>↗</span>";
+      $("status").textContent = "";
+      $("questionCard").classList.remove("question-enter"); void $("questionCard").offsetWidth; $("questionCard").classList.add("question-enter");
+    }
+    function nextQuestion() {
+      if (selected[current] === undefined) { $("status").textContent = "Choose an answer first, bestie!"; return; }
+      if (current < questions.length-1) { current++; renderQuestion(); window.scrollTo({top:0,behavior:"smooth"}); }
+      else submitQuiz();
+    }
+    function previousQuestion() { if (current > 0) { current--; renderQuestion(); } }
+    function flowerRain() {
+      const blooms = ["🌸","🌼","🌷","🌺","💮","🪻","✦"];
+      for (let i=0;i<24;i++) {
+        const f=document.createElement("span"); f.className="flower"; f.textContent=blooms[Math.random()*blooms.length|0];
+        f.style.left=Math.random()*100+"vw"; f.style.setProperty("--sway",(Math.random()*180-90)+"px");
+        f.style.animationDuration=(2.2+Math.random()*2.4)+"s"; f.style.animationDelay=Math.random()*.35+"s";
+        document.body.appendChild(f); setTimeout(()=>f.remove(),5200);
+      }
+    }
+    async function submitQuiz() {
+      if (questions.some((q,i)=>selected[i]===undefined)) { $("status").textContent="Complete every checkpoint first!"; return; }
+      answersPayload={friend:FRIEND_NAME,submittedAt:new Date().toISOString(),answers:questions.map((q,i)=>({question:q.q,answer:q.opts[selected[i]]}))};
+      $("status").textContent="Final answers sealed. The reveal is coming…";
+      blastEffect();
+      if (RESPONSE_ENDPOINT) {
+        try { await fetch(RESPONSE_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(answersPayload)}); }
+        catch(err) { console.warn("Response submit issue",err); }
+      }
+      setTimeout(showBirthday,850);
+    }
+    function blastEffect() {
+      document.body.classList.add("shake");
+      ["blastFlash","blastRing"].forEach(id=>{const el=$(id);el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");});
+      createConfetti(200); setTimeout(()=>document.body.classList.remove("shake"),700);
+    }
+    function showBirthday() {
+      $("quizPage").classList.add("hidden"); $("birthdayPage").classList.remove("hidden");
+      document.querySelector(".birthday-title").innerHTML=`Happy Birthday,<br><span>${FRIEND_NAME}.</span>`;
+      window.scrollTo({top:0,behavior:"smooth"}); createConfetti(150);
+    }
+    function showAnswers() {
+      const box=$("answerReview"); box.classList.toggle("hidden");
+      if(!answersPayload)return;
+      let html="<h3>Your answers</h3>";
+      answersPayload.answers.forEach((a,i)=>html+=`<p><b>Q${i+1}.</b> ${escapeHtml(a.question)}<br><span>${escapeHtml(a.answer)}</span></p>`);
+      html+='<button class="button button-quiet" onclick="copyAnswers()">Copy answers</button>';
+      box.innerHTML=html;
+    }
+    function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function copyAnswers(){
+      const t=`Quiz answers from ${FRIEND_NAME}:\n\n`+answersPayload.answers.map((a,i)=>`Q${i+1}: ${a.question}\nAnswer: ${a.answer}`).join("\n\n");
+      navigator.clipboard?.writeText(t).then(()=>alert("Copied!")).catch(()=>prompt("Copy your answers:",t));
+    }
+    function celebrateAgain(){createConfetti(140);flowerRain();}
+    function createConfetti(n=110){
+      const colors=["#d8b46a","#f4dca6","#d78d9f","#8eb9b0","#f4f0e8","#a99acb"];
+      for(let i=0;i<n;i++){
+        const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";
+        c.style.background=colors[Math.random()*colors.length|0];c.style.borderRadius=Math.random()>.5?"50%":"2px";
+        c.style.animationDelay=Math.random()*1.1+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),5000);
+      }
+    }
+
+    const photos=["Photo_ (1).jpeg","Photo_ (2).jpeg","Photo_ (3).jpeg","Photo_ (4).jpeg","Photo_ (5).jpeg","Photo_ (6).jpeg","Photo_ (7).jpeg","Photo_ (8).jpeg","Photo_ (9).jpeg","Photo_ (10).jpeg","Photo_ (11).jpeg","Photo_ (12).jpeg"];
+    let slide=0;
+    function setSlide(i){
+      slide=(i+photos.length)%photos.length;const img=$("slideImage");img.style.opacity="0";
+      setTimeout(()=>{img.src=photos[slide];img.onerror=()=>{img.alt="Photo not found — check the filename in the photos list.";};
+        $("slideCounter").textContent=`${String(slide+1).padStart(2,"0")} / ${String(photos.length).padStart(2,"0")}`;img.style.opacity="1";},160);
+    }
+    function changeSlide(d){setSlide(slide+d);}
+    setSlide(0);
+    setInterval(()=>{if(!$("birthdayPage").classList.contains("hidden"))changeSlide(1);},4500);
+
+    // Cake interactions: light, extinguish, then perform a cinematic cut.
+    let cakeCut = false;
+    function lightCandles(){
+      if(cakeCut)return;
+      $("cake").classList.remove("candles-out");
+      $("cake").classList.add("candles-lit");
+      $("cakeStatus").textContent="The candles are glowing. Close your eyes and make a wish.";
+      $("lightBtn").disabled=true; $("blowBtn").disabled=false;
+      $("cakeStage").classList.add("warm-glow");
+    }
+    function blowCandles(){
+      if(cakeCut)return;
+      $("cake").classList.remove("candles-lit");
+      $("cake").classList.add("candles-out");
+      $("cakeStatus").textContent="Wish made! Now it’s time for the sweetest part.";
+      $("lightBtn").disabled=false; $("blowBtn").disabled=true; $("cutBtn").disabled=false;
+      $("cakeStage").classList.remove("warm-glow");
+      flowerRain();
+    }
+    function cutCake(){
+      if(cakeCut)return;
+      cakeCut=true;
+      $("cake").classList.add("cake-cut");
+      $("knife").classList.add("knife-cutting");
+      $("cutLine").classList.add("visible");
+      $("cakeStatus").textContent="And there it is — the first slice, just for you. Happy Birthday, Tanujaa!";
+      $("cutBtn").disabled=true; $("lightBtn").disabled=true; $("blowBtn").disabled=true;
+      setTimeout(()=>{ $("cakeSlice").classList.add("slice-out"); createConfetti(110); },700);
+      setTimeout(()=>{$("knife").classList.remove("knife-cutting");},1300);
+    }
+    const decorations=["✦","✧","·","✦"];
+    setInterval(()=>{const s=document.createElement("span");s.className="ambient-star";s.textContent=decorations[Math.random()*decorations.length|0];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(8+Math.random()*8)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),17000);},1300);
+  </script>
+</body>
+</html>
